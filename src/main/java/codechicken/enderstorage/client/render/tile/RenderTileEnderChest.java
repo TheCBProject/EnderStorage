@@ -77,7 +77,7 @@ public class RenderTileEnderChest implements BlockEntityRenderer<TileEnderChest,
     }
 
     public static void doSubmit(RenderState state, PoseStack pose, SubmitNodeCollector collector, @Nullable CameraRenderState camera) {
-        if (camera != null) {
+        if (camera != null && state.lidAngle != 0) {
             renderEndPortal.submit(pose, state.blockPos, collector, camera);
         }
         pose.pushPose();
@@ -109,7 +109,7 @@ public class RenderTileEnderChest implements BlockEntityRenderer<TileEnderChest,
             ccrs.brightness = state.lightCoords;
             ccrs.overlay = state.overlayCoords;
 
-            buttonCommon.rotate(state.rotation.toYRot() * MathHelper.torad, Vector3.Y_POS);
+            buttonCommon.rotate(-state.rotation.toYRot() * MathHelper.torad, Vector3.Y_POS);
             buttonCommon.apply(new Rotation(state.lidAngle, 1, 0, 0).at(new Vector3(-8 / 16D, 9D / 16D, -7 / 16D)));
 
             EnumColour[] colours = state.frequency.toArray();
