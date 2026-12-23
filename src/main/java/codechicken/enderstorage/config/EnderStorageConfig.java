@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -28,7 +29,7 @@ public class EnderStorageConfig {
 
     private static @Nullable ConfigValue personalItemTag;
     @Nullable
-    private static ItemStack personalItem;
+    private static ItemStackTemplate personalItem;
     public static boolean anarchyMode;
     public static int storageSize;
 
@@ -65,7 +66,7 @@ public class EnderStorageConfig {
         config.save();
     }
 
-    public static ItemStack getPersonalItem() {
+    public static ItemStackTemplate getPersonalItem() {
         requireNonNull(personalItemTag);
 
         if (personalItem == null) {
@@ -76,7 +77,7 @@ public class EnderStorageConfig {
                 personalItemTag.reset();
                 personalItemTag.save();
             }
-            personalItem = new ItemStack(item);
+            personalItem = new ItemStackTemplate(item);
         }
         return personalItem;
     }

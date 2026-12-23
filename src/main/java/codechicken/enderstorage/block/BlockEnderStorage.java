@@ -83,7 +83,7 @@ public abstract class BlockEnderStorage<T extends TileFrequencyOwner> extends Mo
         if (tile != null) {
             drops.add(createItem(tile.getFrequency()));
             if (EnderStorageConfig.anarchyMode && tile.getFrequency().hasOwner()) {
-                drops.add(EnderStorageConfig.getPersonalItem().copy());
+                drops.add(EnderStorageConfig.getPersonalItem().create());
             }
         }
         return drops;
@@ -119,14 +119,14 @@ public abstract class BlockEnderStorage<T extends TileFrequencyOwner> extends Mo
         if (hit.subHit == 4) {
             ItemStack item = player.getInventory().getSelectedItem();
             if (player.isCrouching() && tile.getFrequency().hasOwner()) {
-                if (!player.getAbilities().instabuild && !player.getInventory().add(EnderStorageConfig.getPersonalItem().copy())) {
+                if (!player.getAbilities().instabuild && !player.getInventory().add(EnderStorageConfig.getPersonalItem().create())) {
                     return InteractionResult.FAIL;
                 }
 
                 tile.setFreq(tile.getFrequency().withoutOwner());
                 return InteractionResult.SUCCESS;
             }
-            if (!item.isEmpty() && ItemUtils.areStacksSameType(item, EnderStorageConfig.getPersonalItem())) {
+            if (!item.isEmpty() && ItemUtils.areStacksSameType(item, EnderStorageConfig.getPersonalItem().create())) {
                 if (!tile.getFrequency().hasOwner()) {
                     tile.setFreq(tile.getFrequency().withOwner(player));
                     if (!player.getAbilities().instabuild) {

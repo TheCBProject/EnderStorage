@@ -33,7 +33,7 @@ public class EnderChestItemRender implements SpecialModelRenderer<RenderTileEnde
     }
 
     @Override
-    public void submit(@Nullable RenderTileEnderChest.RenderState state, ItemDisplayContext displayCtx, PoseStack pose, SubmitNodeCollector collector, int packedLight, int packedOverlay, boolean hasFoil, int outlineColor) {
+    public void submit(@Nullable RenderTileEnderChest.RenderState state, PoseStack pose, SubmitNodeCollector collector, int packedLight, int packedOverlay, boolean hasFoil, int outlineColor) {
         if (state == null) return;
 
         state.lightCoords = packedLight;
@@ -41,17 +41,17 @@ public class EnderChestItemRender implements SpecialModelRenderer<RenderTileEnde
         RenderTileEnderChest.doSubmit(state, pose, collector, null);
     }
 
-    public record Unbaked() implements SpecialModelRenderer.Unbaked {
+    public record Unbaked() implements SpecialModelRenderer.Unbaked<RenderTileEnderChest.RenderState> {
 
         public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(Unbaked::new);
 
         @Override
-        public MapCodec<? extends SpecialModelRenderer.Unbaked> type() {
+        public MapCodec<? extends SpecialModelRenderer.Unbaked<RenderTileEnderChest.RenderState>> type() {
             return MAP_CODEC;
         }
 
         @Override
-        public SpecialModelRenderer<?> bake(BakingContext context) {
+        public SpecialModelRenderer<RenderTileEnderChest.RenderState> bake(BakingContext context) {
             return new EnderChestItemRender();
         }
     }
