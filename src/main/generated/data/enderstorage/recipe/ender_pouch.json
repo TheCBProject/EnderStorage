@@ -1,6 +1,5 @@
 {
   "type": "enderstorage:create_recipe",
-  "category": "misc",
   "key": {
     "B": "minecraft:blaze_powder",
     "L": "#c:leathers",

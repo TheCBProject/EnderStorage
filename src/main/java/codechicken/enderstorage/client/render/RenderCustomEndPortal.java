@@ -1,17 +1,17 @@
 package codechicken.enderstorage.client.render;
 
 import codechicken.lib.math.MathHelper;
+import com.mojang.blaze3d.PrimitiveTopology;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.DestFactor;
-import com.mojang.blaze3d.platform.SourceFactor;
+import com.mojang.blaze3d.platform.BlendFactor;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import net.covers1624.quack.util.CrashLock;
+import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.AbstractEndPortalRenderer;
@@ -33,27 +33,28 @@ public class RenderCustomEndPortal {
 
     private static final CrashLock LOCK = new CrashLock("Already Initialized");
 
-    public static final RenderPipeline SKY_PIPELINE = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
-            .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/starfield_sky"))
+    private static final RenderPipeline.Snippet SNIPPET = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+            .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
+            .withBindGroupLayout(BindGroupLayouts.FOG)
             .withVertexShader("core/position_tex_color")
             .withFragmentShader("core/position_tex_color")
-            .withSampler("Sampler0")
+            .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+            .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
+            .withPrimitiveTopology(PrimitiveTopology.QUADS)
             .withDepthStencilState(DepthStencilState.DEFAULT)
+            .buildSnippet();
+
+    public static final RenderPipeline SKY_PIPELINE = RenderPipeline.builder(SNIPPET)
+            .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/starfield_sky"))
             .withColorTargetState(new ColorTargetState(new BlendFunction(
-                    SourceFactor.SRC_ALPHA,
-                    DestFactor.ONE_MINUS_SRC_ALPHA
+                    BlendFactor.SRC_ALPHA,
+                    BlendFactor.ONE_MINUS_SRC_ALPHA
             )))
-            .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS)
             .build();
 
-    public static final RenderPipeline PORTAL_PIPELINE = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+    public static final RenderPipeline PORTAL_PIPELINE = RenderPipeline.builder(SNIPPET)
             .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/portal_sky"))
-            .withVertexShader("core/position_tex_color")
-            .withFragmentShader("core/position_tex_color")
-            .withSampler("Sampler0")
-            .withDepthStencilState(DepthStencilState.DEFAULT)
             .withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
-            .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS)
             .build();
 
     private static final RenderType SKY_TYPE = RenderType.create(
@@ -109,7 +110,7 @@ public class RenderCustomEndPortal {
             renderLayer(camera, p, cons, 0, parallaxBase, random, tileRelX, tileRelZ);
         });
 
-        collector.submitCustomGeometry(pose, PORTAL_TYPE, (p, cons) -> {
+        collector.order(1).submitCustomGeometry(pose, PORTAL_TYPE, (p, cons) -> {
             for (int layer = 1; layer < 16; layer++) {
                 renderLayer(camera, p, cons, layer, parallaxBase, random, tileRelX, tileRelZ);
             }

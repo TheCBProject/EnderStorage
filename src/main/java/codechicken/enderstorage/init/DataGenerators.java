@@ -153,8 +153,8 @@ public class DataGenerators {
         @Override
         protected void addTags(HolderLookup.Provider pProvider) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                    .add(ENDER_CHEST_BLOCK.get())
-                    .add(ENDER_TANK_BLOCK.get());
+                    .add(ENDER_CHEST_BLOCK.getKey())
+                    .add(ENDER_TANK_BLOCK.getKey());
         }
     }
 
