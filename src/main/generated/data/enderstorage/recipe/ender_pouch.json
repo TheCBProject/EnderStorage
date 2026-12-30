@@ -1,5 +1,6 @@
 {
   "type": "enderstorage:create_recipe",
+  "category": "misc",
   "key": {
     "B": "minecraft:blaze_powder",
     "L": "#c:leathers",
@@ -12,7 +13,6 @@
     "BWB"
   ],
   "result": {
-    "count": 1,
     "id": "enderstorage:ender_pouch"
   }
 }

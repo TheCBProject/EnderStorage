@@ -1,5 +1,6 @@
 {
   "type": "enderstorage:create_recipe",
+  "category": "misc",
   "key": {
     "B": "minecraft:blaze_rod",
     "C": "#c:chests/wooden",
@@ -13,7 +14,6 @@
     "BPB"
   ],
   "result": {
-    "count": 1,
     "id": "enderstorage:ender_chest"
   }
 }
